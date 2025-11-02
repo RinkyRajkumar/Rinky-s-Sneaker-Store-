@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="contact.css" /> <title>Contact Us - ShoeMania</title>
+  </head>
+  <body>
+    <nav>
+      <div class="nav__header">
+        <div class="nav__logo">
+          <a href="index.html" class="logo">ShoeMania</a>
+        </div>
+        <div class="nav__menu__btn" id="menu-btn">
+          <i class="ri-menu-line"></i>
+        </div>
+      </div>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#product">Sneakers</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="contact.html">Contact</a></li>      </ul>
+      <div class="nav__search" id="nav-search">
+        <input type="text" placeholder="Search" />
+        <span><i class="ri-search-2-line"></i></span>
+      </div>
+    </nav>
+
+    <!-- Contact Form -->
+    <div class="contact-container">
+      <form class="contact-form">
+        <h2>Contact ShoeMania</h2>
+        <p class="form-description">
+          Have a question or feedback? Fill out the form below and we'll get back to you as soon as possible.
+        </p>
+        <div class="input-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="Enter your full name" required />
+        </div>
+        <div class="input-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Enter your email address" required />
+        </div>
+        <div class="input-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" placeholder="Enter the subject of your message" required />
+        </div>
+        <div class="input-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" placeholder="Enter your message here" required></textarea>
+        </div>
+        <button type="submit" class="contact-btn">Send Message</button>
+      </form>
+    </div>
+    
+    <footer class="footer" id="contact-footer">      <div class="section__container footer__container">
+        <div class="footer__col">
+          <div class="footer__logo">
+            <a href="index.html" class="logo">ShoeMania</a>
+          </div>
+          <p>
+            Join us in finding the perfect shoes that blend style, comfort, and authenticity seamlessly. 
+            Every pair is 100% genuine and carefully inspected to ensure top quality, so you can step with confidence.
+          </p>
+        </div>
+        <div class="footer__col">
+          <h4>Services</h4>
+          <ul class="footer__links">
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Trade-in</a></li>
+            <li><a href="#">Payrol</a></li>
+            <li><a href="#">Legit-Checking</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Help Center</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Resources</h4>
+          <ul class="footer__links">
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Contact Support</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Support</h4>
+          <ul class="footer__links">
+            <li><a href="#">Contact</a></li> 
+            <li><a href="#">Affiliates</a></li>
+            <li><a href="#">legitimacy</a></li>
+            <li><a href="#">Cancelation Policy</a></li>
+            <li><a href="#">Security</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bar">
+        Copyright © 2025 ShoeMania. All rights reserved.
+      </div>
+    </footer>
+  </body>
+</html>
+
+<script>
+  // Mobile Menu Toggle
+  const menuBtn = document.getElementById("menu-btn");
+  const navLinks = document.getElementById("nav-links");
+  if (menuBtn && navLinks) {
+    const menuBtnIcon = menuBtn.querySelector("i");
+    menuBtn.addEventListener("click", (e) => {
+      navLinks.classList.toggle("open");
+      const isOpen = navLinks.classList.contains("open");
+      menuBtnIcon.setAttribute("class", isOpen ? "ri-close-line" : "ri-menu-line");
+    });
+
+    navLinks.addEventListener("click", (e) => { // Close menu when a link is clicked
+      if (e.target.tagName === 'A') {
+        navLinks.classList.remove("open");
+        if (menuBtnIcon) menuBtnIcon.setAttribute("class", "ri-menu-line");
+      }
+    });
+  }
+
+  // Contact Form Submission
+  const contactForm = document.querySelector('.contact-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const nameInput = document.getElementById('name');
+      const emailInput = document.getElementById('email');
+      const subjectInput = document.getElementById('subject');
+      const messageInput = document.getElementById('message');
+
+      const name = nameInput ? nameInput.value : '';
+      const email = emailInput ? emailInput.value : '';
+      const subject = subjectInput ? subjectInput.value : '';
+      const message = messageInput ? messageInput.value : '';
+
+      if (!name || !email || !subject || !message) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+
+      try {
+        const res = await fetch('http://localhost:3000/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, subject, message }),
+        });
+
+        const contentType = res.headers.get("content-type");
+        let data;
+
+        if (contentType && contentType.indexOf("application/json") !== -1) {
+            data = await res.json();
+        } else {
+            const textResponse = await res.text();
+            alert('Failed to send message: Unexpected response from server. ' + textResponse);
+            console.error("Server response was not JSON:", textResponse);
+            return;
+        }
+
+        if (res.ok && data.success) {
+          alert(data.message || 'Message sent successfully!');
+          contactForm.reset(); // Clear the form
+        } else {
+          alert('Failed to send message: ' + (data.message || 'An error occurred.'));
+        }
+
+      } catch (error) {
+          console.error('Contact form submission error:', error);
+          alert('Failed to send message: Could not connect to the server or an unexpected error occurred.');
+      }
+    });
+  } else {
+    console.error("Contact form element (.contact-form) not found!");
+  }
+</script>

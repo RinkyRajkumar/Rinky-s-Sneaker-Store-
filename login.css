@@ -1,0 +1,415 @@
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+:root {
+  --primary-color: #000000;
+  --text-dark: #f69797;
+  --text-light: #e96363;
+  --extra-light: #fedada;
+  --white: #ffb9b9;
+  --max-width: 1200px;
+  --header-font: "Merriweather", serif;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.section__container {
+  max-width: var(--max-width);
+  margin: auto;
+  padding: 5rem 1rem;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-family: var(--header-font);
+}
+
+img {
+  display: flex;
+  width: 100%;
+}
+
+a {
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+ul {
+  list-style: none;
+}
+
+html,
+body {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  /* --- Centering Logic for Login Form --- */
+  display: flex;
+  flex-direction: column; /* Stack nav, content, footer vertically */
+  min-height: 100vh; /* Ensure body takes at least full viewport height */
+  /* padding-top: 65px; */ /*  Adjust this if your fixed nav height is different, to prevent content overlap */
+                           /* Or set it in the .login-container's margin-top */
+}
+
+/* This wrapper can be used if you have multiple sections on the page.
+   For a single login form, centering directly in body works.
+.main-content-wrapper {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem; 
+} */
+
+
+/* --- Navigation Styles --- */
+nav {
+  position: fixed; /* Make nav fixed */
+  top: 0;
+  left: 0;
+  isolation: isolate;
+  width: 100%;
+  z-index: 9;
+  background-color: var(--primary-color); /* Give fixed nav a background */
+}
+
+.nav__header, .nav__links-container, .nav__search-container { /* Wrappers for centering nav content */
+    max-width: var(--max-width);
+    margin-inline: auto;
+}
+.nav__links-container { /* Specific for ul.nav__links when it's part of the fixed bar */
+    display: flex;
+    justify-content: center; /* Or flex-start/flex-end as needed */
+}
+
+
+.nav__header {
+  padding: 1rem;
+  /* width: 100%; */ /* Handled by parent nav width */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav__logo .logo {
+  color: var(--white);
+}
+
+.nav__menu__btn {
+  font-size: 1.5rem;
+  color: var(--white);
+  cursor: pointer;
+}
+
+.nav__links {
+  position: absolute;
+  top: 65px; /* Adjust based on actual nav header height */
+  left: 0;
+  width: 100%;
+  padding: 2rem;
+  display: none; /* Hidden by default, shown by .open */
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2rem;
+  background-color: var(--primary-color);
+  transition: 0.5s;
+  z-index: 8; /* Below nav__header if overlapping, but above page content */
+  transform: translateY(-100%);
+}
+
+.nav__links.open {
+  display: flex; /* Show when open */
+  transform: translateY(0);
+}
+
+.nav__links a {
+  font-weight: 500;
+  color: var(--white);
+}
+
+.nav__search {
+  display: none; /* Hidden on mobile, shown in media query */
+  padding-right: 1rem;
+  position: relative; /* For results container */
+}
+/* --- End Navigation Styles --- */
+
+
+/* --- Login Form Styles --- */
+.login-container {
+  width: 90%; /* Responsive width */
+  max-width: 380px; /* Max width for the form */
+  background: var(--white);
+  padding: 2.5rem; /* Increased padding */
+  border-radius: 10px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* Softer shadow */
+  text-align: center;
+  margin: auto; /* This is key for centering the block element if body is flex */
+                 /* Also add top/bottom margin to space from nav/footer */
+  margin-top: calc(65px + 3rem); /* 65px for nav + 3rem desired space */
+  margin-bottom: 3rem;
+}
+
+.login-form h2 {
+  font-family: var(--header-font);
+  font-size: 1.8rem;
+  color: var(--primary-color);
+  margin-bottom: 1.5rem; /* Increased margin */
+}
+
+.input-group {
+  text-align: left;
+  margin-bottom: 1.25rem; /* Increased spacing */
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: var(--text-dark); /* Darker pink for labels */
+  margin-bottom: 0.3rem;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px; /* Increased padding */
+  border: 1px solid var(--text-light);
+  border-radius: 5px;
+  font-size: 1rem;
+  font-family: "Poppins", sans-serif;
+  transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: var(--primary-color); /* Highlight with primary color on focus */
+}
+
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--primary-color);
+  border: none;
+  color: white; /* Pure white for better contrast */
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin-top: 0.5rem; /* Add some space above the button */
+}
+
+.login-btn:hover {
+  background: var(--text-dark);
+}
+
+.signup-link {
+  margin-top: 1.5rem; /* Increased margin */
+  font-size: 0.9rem;
+}
+
+.signup-link a {
+  color: var(--text-dark);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.signup-link a:hover {
+  text-decoration: underline;
+}
+/* --- End Login Form Styles --- */
+
+
+/* --- Footer Styles --- */
+.footer {
+  background-color: var(--primary-color);
+  margin-top: auto; /* Pushes footer to bottom in flex container (body) */
+}
+
+.footer__container {
+  display: grid;
+  gap: 4rem 2rem;
+  padding: 3rem 1rem; /* Adjusted padding */
+}
+
+.footer__logo {
+  margin-bottom: 1rem;
+}
+
+.footer__logo .logo {
+  color: var(--white);
+}
+
+.footer__col p {
+  margin-bottom: 2rem;
+  color: var(--extra-light);
+  opacity: 0.8;
+}
+
+.footer__socials {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer__socials a {
+  font-size: 1.5rem;
+  color: var(--white);
+}
+
+.footer__socials a:hover {
+  opacity: 0.5;
+}
+
+.footer__col h4 {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--white);
+}
+
+.footer__links {
+  display: grid;
+  gap: 1rem;
+}
+
+.footer__links a {
+  color: var(--extra-light);
+  opacity: 0.8;
+}
+
+.footer__links a:hover {
+  opacity: 1;
+}
+
+.footer__bar {
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: var(--extra-light);
+  opacity: 0.8;
+  text-align: center;
+}
+/* --- End Footer Styles --- */
+
+
+/* --- Media Queries --- */
+@media (width > 540px) {
+  .footer__container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .login-container {
+    width: 80%;
+  }
+}
+
+@media (width > 768px) {
+  /* body {
+    padding-top: 0; 
+  } */ /* No longer needed if nav is static */
+
+  nav {
+    position: static; /* Nav becomes static on larger screens */
+    padding: 2rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    background-color: transparent; /* Transparent background for static nav */
+  }
+  
+  .nav__header, .nav__links-container, .nav__search-container {
+    max-width: var(--max-width); /* Apply max-width to centered content */
+    /* margin-inline: auto; */ /* Already set for nav__header */
+  }
+  .nav__links-container{
+    flex-grow: 1; /* Allow links to take space */
+    justify-content: flex-start; /* Align links as needed */
+  }
+  .nav__search-container{
+    justify-content: flex-end;
+  }
+
+
+  .nav__header {
+    flex: 1; /* Adjust flex properties as needed */
+    padding: 0;
+    /* background-color: transparent; */ /* Already set in nav */
+  }
+
+  .nav__menu__btn {
+    display: none;
+  }
+
+  .nav__logo .logo {
+    color: var(--primary-color); /* Logo color changes on static nav */
+  }
+
+  .nav__links {
+    position: static;
+    padding: 0;
+    width: fit-content;
+    flex-direction: row;
+    display: flex !important; /* Override inline style from JS */
+    transform: none;
+    gap: 3rem;
+    background-color: transparent;
+    z-index: auto;
+  }
+
+  .nav__links a {
+    color: var(--text-dark);
+  }
+
+  .nav__links a:hover {
+    color: var(--primary-color);
+  }
+
+  .nav__search {
+    /* flex: 1; */ /* Adjust based on layout needs */
+    width: fit-content; /* Or a specific width */
+    display: flex;
+    align-items: center;
+    /* justify-content: flex-end; */ /* Handled by search-container */
+    gap: 1rem;
+    padding-right: 0;
+  }
+
+  .nav__search input {
+    padding-block: 5px;
+    outline: none;
+    border: none;
+    width: 0;
+    font-size: 1rem;
+    color: var(--text-dark);
+    border-bottom: 1px solid var(--text-light);
+    transition: 0.3s;
+  }
+
+  .nav__search.open input {
+    width: 100%;
+    max-width: 15rem;
+  }
+
+  .nav__search span {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    cursor: pointer;
+  }
+  
+  .login-container {
+    margin-top: 5rem; /* More margin from nav on larger screens if nav is static */
+    margin-bottom: 5rem;
+  }
+
+  .footer__container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

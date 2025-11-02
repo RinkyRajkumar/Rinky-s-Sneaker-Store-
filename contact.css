@@ -1,0 +1,385 @@
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+:root {
+  --primary-color: #000000;
+  --text-dark: #f69797;
+  --text-light: #e96363;
+  --extra-light: #fedada;
+  --white: #ffb9b9;
+  --max-width: 1200px;
+  --header-font: "Merriweather", serif;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.section__container {
+  max-width: var(--max-width);
+  margin: auto;
+  padding: 5rem 1rem;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-family: var(--header-font);
+}
+
+img {
+  display: flex;
+  width: 100%;
+}
+
+a {
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+ul {
+  list-style: none;
+}
+
+html,
+body {
+  scroll-behavior: smooth;
+  min-height: 100vh; /* Ensure footer stays at bottom if content is short */
+  display: flex;
+  flex-direction: column;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  flex-grow: 1; /* Allow body to grow and push footer down */
+  padding-top: 80px; /* Adjust if nav height changes, to prevent content overlap with fixed nav */
+}
+
+
+/* --- Navigation Styles (Copied from login.css/styles.css) --- */
+nav {
+  position: fixed; /* Make nav fixed for contact page too */
+  top: 0;
+  left: 0;
+  isolation: isolate;
+  width: 100%;
+  /* max-width: var(--max-width); */ /* Full width for fixed nav */
+  /* margin-inline: auto; */
+  z-index: 9;
+  background-color: var(--primary-color); /* Give fixed nav a background */
+}
+
+/* Centering the nav content within the fixed nav */
+.nav__header, .nav__links, .nav__search {
+    max-width: var(--max-width);
+    margin-inline: auto;
+}
+
+
+.nav__header {
+  padding: 1rem;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* background-color: var(--primary-color); */ /* Moved to nav */
+}
+
+.nav__logo .logo {
+  color: var(--white);
+}
+
+.nav__menu__btn {
+  font-size: 1.5rem;
+  color: var(--white);
+  cursor: pointer;
+}
+
+.nav__links {
+  position: absolute;
+  top: 65px; /* Adjust based on actual nav header height */
+  left: 0;
+  width: 100%;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2rem;
+  background-color: var(--primary-color);
+  transition: 0.5s;
+  z-index: -1; /* Below nav__header initially */
+  transform: translateY(-100%);
+}
+
+.nav__links.open {
+  transform: translateY(0);
+}
+
+.nav__links a {
+  font-weight: 500;
+  color: var(--white);
+}
+
+.nav__search {
+  display: none; /* Hidden on mobile, shown in media query */
+   padding-right: 1rem; /* Align search icon better if it's at the edge */
+}
+/* --- End Navigation Styles --- */
+
+
+/* --- Contact Form Styles --- */
+.contact-container {
+  width: 90%;
+  max-width: 500px; /* Max width for the form container */
+  margin: 3rem auto; /* Add some margin from nav and for footer */
+  background: var(--white); /* Light pink background */
+  padding: 2.5rem; /* Increased padding */
+  border-radius: 10px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+.contact-form h2 {
+  font-family: var(--header-font);
+  font-size: 2rem; /* Slightly larger heading */
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.contact-form .form-description {
+  font-size: 0.95rem;
+  color: var(--text-light); /* Softer color for description */
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.input-group {
+  text-align: left;
+  margin-bottom: 1.25rem; /* Increased spacing */
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: var(--text-dark); /* Darker pink for labels */
+  margin-bottom: 0.3rem;
+}
+
+.input-group input,
+.input-group textarea {
+  width: 100%;
+  padding: 12px; /* Increased padding */
+  border: 1px solid var(--text-light);
+  border-radius: 5px;
+  font-size: 1rem;
+  font-family: "Poppins", sans-serif;
+  transition: border-color 0.3s;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-color); /* Highlight with primary color on focus */
+}
+
+.input-group textarea {
+    resize: vertical; /* Allow vertical resize only */
+}
+
+.contact-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--primary-color);
+  border: none;
+  color: white; /* Pure white for better contrast */
+  font-size: 1.1rem; /* Slightly larger button text */
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin-top: 0.5rem; /* Add some space above the button */
+}
+
+.contact-btn:hover {
+  background: var(--text-dark); /* Darker pink on hover */
+}
+/* --- End Contact Form Styles --- */
+
+
+/* --- Footer Styles (Copied from login.css/styles.css) --- */
+.footer {
+  background-color: var(--primary-color);
+  margin-top: auto; /* Pushes footer to bottom in flex container */
+}
+
+.footer__container {
+  display: grid;
+  gap: 4rem 2rem;
+  padding: 3rem 1rem; /* Adjusted padding */
+}
+
+.footer__logo {
+  margin-bottom: 1rem;
+}
+
+.footer__logo .logo {
+  color: var(--white);
+}
+
+.footer__col p {
+  margin-bottom: 2rem;
+  color: var(--extra-light);
+  opacity: 0.8;
+}
+
+.footer__socials {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer__socials a {
+  font-size: 1.5rem;
+  color: var(--white);
+}
+
+.footer__socials a:hover {
+  opacity: 0.5;
+}
+
+.footer__col h4 {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--white);
+}
+
+.footer__links {
+  display: grid;
+  gap: 1rem;
+}
+
+.footer__links a {
+  color: var(--extra-light);
+  opacity: 0.8;
+}
+
+.footer__links a:hover {
+  opacity: 1;
+}
+
+.footer__bar {
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: var(--extra-light);
+  opacity: 0.8;
+  text-align: center;
+}
+/* --- End Footer Styles --- */
+
+
+/* --- Media Queries (Copied and adapted from login.css/styles.css) --- */
+@media (width > 540px) {
+  .footer__container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .contact-container {
+    width: 80%;
+  }
+}
+
+@media (width > 768px) {
+  body {
+    padding-top: 0; /* Remove padding-top as nav is no longer fixed covering content */
+  }
+  nav {
+    position: static; /* Nav becomes static on larger screens */
+    padding: 2rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    background-color: transparent; /* Transparent background for static nav */
+  }
+  
+  /* Reset max-width for nav elements if they were full-width for fixed nav */
+  .nav__header, .nav__links, .nav__search {
+    max-width: none; 
+    /* margin-inline: 0; Revert to default or specific flex alignment */
+  }
+
+
+  .nav__header {
+    flex: 1;
+    padding: 0;
+    background-color: transparent;
+  }
+
+  .nav__menu__btn {
+    display: none;
+  }
+
+  .nav__logo .logo {
+    color: var(--primary-color); /* Logo color changes on static nav */
+  }
+
+  .nav__links {
+    position: static;
+    padding: 0;
+    width: fit-content;
+    flex-direction: row;
+    gap: 3rem;
+    background-color: transparent;
+    transform: none;
+    z-index: auto;
+  }
+
+  .nav__links a {
+    color: var(--text-dark);
+  }
+
+  .nav__links a:hover {
+    color: var(--primary-color);
+  }
+
+  .nav__search {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding-right: 0;
+  }
+
+  .nav__search input {
+    padding-block: 5px;
+    outline: none;
+    border: none;
+    width: 0;
+    font-size: 1rem;
+    color: var(--text-dark);
+    border-bottom: 1px solid var(--text-light);
+    transition: 0.3s;
+  }
+
+  .nav__search.open input {
+    width: 100%;
+    max-width: 15rem;
+  }
+
+  .nav__search span {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    cursor: pointer;
+  }
+  .contact-container {
+    margin: 5rem auto; /* More margin on larger screens */
+  }
+  .footer__container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

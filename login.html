@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="login.css" />
+    <title>Login - ShoeMania</title>
+  </head>
+  <body>
+    <nav>
+      <div class="nav__header">
+        <div class="nav__logo">
+          <a href="index.html" class="logo">ShoeMania</a> <!-- Changed to index.html -->
+        </div>
+        <div class="nav__menu__btn" id="menu-btn">
+          <i class="ri-menu-line"></i>
+        </div>
+      </div>
+      <ul class="nav__links" id="nav-links">
+        <!-- Inside <ul class="nav__links" id="nav-links"> -->
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#product">Sneakers</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="contact.html">Contact</a></li> <!-- ADD THIS LINE -->
+      </ul>
+      <div class="nav__search" id="nav-search">
+        <input type="text" placeholder="Search" />
+        <span><i class="ri-search-2-line"></i></span>
+      </div>
+    </nav>
+
+    <!-- Login Form -->
+    <div class="login-container">
+      <form class="login-form">
+        <h2>Login to ShoeMania</h2>
+        <div class="input-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Enter your email" required />
+        </div>
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" required />
+        </div>
+        <button type="submit" class="login-btn">Login</button>
+        <p class="signup-link">Don't have an account? <a href="#">Sign up</a></p> <!-- Consider linking to a separate signup.html if you build one -->
+      </form>
+    </div>
+    
+    <footer class="footer" id="contact">
+      <div class="section__container footer__container">
+        <div class="footer__col">
+          <div class="footer__logo">
+            <a href="index.html" class="logo">ShoeMania</a> <!-- Changed to index.html -->
+          </div>
+          <p>
+            Join us in finding the perfect shoes that blend style, comfort, and authenticity seamlessly. 
+            Every pair is 100% genuine and carefully inspected to ensure top quality, so you can step with confidence.
+          </p>
+        </div>
+        <div class="footer__col">
+          <h4>Services</h4>
+          <ul class="footer__links">
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Trade-in</a></li>
+            <li><a href="#">Payrol</a></li>
+            <li><a href="#">Legit-Checking</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Help Center</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Resources</h4>
+          <ul class="footer__links">
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Contact Support</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Support</h4>
+          <ul class="footer__links">
+            <li><a href="#">Contact</a></li> 
+            <li><a href="#">Affiliates</a></li>
+            <li><a href="#">legitimacy</a></li>
+            <li><a href="#">Cancelation Policy</a></li>
+            <li><a href="#">Security</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bar">
+        Copyright © 2025 ShoeMania. All rights reserved.
+      </div>
+    </footer>
+  </body>
+</html>
+
+<script>
+  const loginForm = document.querySelector('.login-form');
+  if (loginForm) {
+    loginForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const emailInput = document.getElementById('email');
+      const passwordInput = document.getElementById('password');
+
+      const email = emailInput ? emailInput.value : '';
+      const password = passwordInput ? passwordInput.value : '';
+
+      if (!email || !password) {
+        alert('Please enter both email and password.');
+        return;
+      }
+
+      try {
+        const res = await fetch('http://localhost:3000/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password }),
+        });
+
+        const contentType = res.headers.get("content-type");
+        let data;
+
+        if (contentType && contentType.indexOf("application/json") !== -1) {
+            data = await res.json();
+        } else {
+            // Handle non-JSON responses if necessary, or assume error
+            const textResponse = await res.text();
+            alert('Login failed: Unexpected response from server. ' + textResponse);
+            console.error("Server response was not JSON:", textResponse);
+            return;
+        }
+
+        if (res.ok && data.success) { // Check res.ok for HTTP success (2xx status)
+          alert(data.message || 'Operation successful!'); // Use message from server
+          window.location.href = 'index.html'; // Redirect after login/registration
+        } else {
+          alert('Login failed: ' + (data.message || 'An error occurred.'));
+        }
+
+      } catch (error) {
+          console.error('Login request error:', error);
+          alert('Login failed: Could not connect to the server or an unexpected error occurred.');
+      }
+    });
+  } else {
+    console.error("Login form element (.login-form) not found!");
+  }
+
+  // Basic mobile menu toggle for login page (if needed, copy from main.js or simplify)
+  const menuBtn = document.getElementById("menu-btn");
+  const navLinks = document.getElementById("nav-links");
+  if(menuBtn && navLinks) {
+    const menuBtnIcon = menuBtn.querySelector("i");
+    menuBtn.addEventListener("click", (e) => {
+      navLinks.classList.toggle("open");
+      const isOpen = navLinks.classList.contains("open");
+      menuBtnIcon.setAttribute("class", isOpen ? "ri-close-line" : "ri-menu-line");
+    });
+
+    navLinks.addEventListener("click", (e) => { // Close menu when a link is clicked
+        if (e.target.tagName === 'A') {
+            navLinks.classList.remove("open");
+            menuBtnIcon.setAttribute("class", "ri-menu-line");
+        }
+    });
+  }
+</script>
